@@ -18,6 +18,8 @@
   --text-sm: 0.875rem;
   --step-dur: 820ms;
   --step-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --stage-focus-x: 65%;
+  --load-pct: 15%;
 }
 
 *, *::before, *::after {
@@ -62,6 +64,109 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: min(1280px, 100% - 64px);
   margin-inline: auto;
 }
+
+/* ============================================================
+   FIERY ORBITING-SPARK LOGO PRELOADER
+   ============================================================ */
+.fire-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--bg-void);
+  transition: opacity 480ms ease-out, transform 480ms ease-out;
+}
+.fire-preloader[hidden] { display: none !important; }
+.fire-preloader.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+.fire-preloader.is-done .preloader-stage {
+  transform: scale(1.18);
+}
+
+.preloader-stage {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.preloader-sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.preloader-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  animation: preloaderSpin 3.4s linear infinite;
+}
+
+@keyframes preloaderSpin {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
+}
+
+.preloader-emblem {
+  position: relative;
+  width: 82px;
+  height: 84px;
+  z-index: 1;
+}
+.preloader-emblem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.emblem-dim {
+  opacity: 0.22;
+  filter: grayscale(0.45);
+  mix-blend-mode: screen;
+}
+.emblem-lit {
+  clip-path: inset(calc(100% - var(--load-pct, 15%)) 0 0 0);
+  filter: brightness(1.18) saturate(1.24);
+  mix-blend-mode: screen;
+  transition: clip-path 180ms ease-out;
+}
+.preloader-emblem::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: radial-gradient(circle, rgba(235, 152, 62, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.preloader-wordmark {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+  opacity: 0.9;
+}
+
+body.screenshot-mode .fire-preloader { display: none !important; }
 
 /* Header */
 .site-header {
@@ -160,15 +265,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn-outline:hover { background: rgba(200, 164, 100, 0.14); }
 
 /* ============================================================
-   V4: DISCRETE STEP-BY-STEP CINEMA STAGE (100dvh, 4 SCENES)
+   V5: FOCAL-AXIS CENTERED 4-STEP CINEMA STAGE (100dvh)
    ============================================================ */
 .step-theater {
   position: relative;
   height: 100dvh;
-  min-height: 620px;
+  min-height: 600px;
   width: 100%;
   overflow: hidden;
   background: var(--bg-void);
+  --stage-focus-x: 65%;
 }
 
 .step-scene {
@@ -202,7 +308,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     visibility 0ms linear var(--step-dur);
 }
 
-/* Instant state for screenshot QA or reduced motion */
 body.screenshot-mode .step-scene,
 body.screenshot-mode .step-scene .scene-bg-wrap,
 body.screenshot-mode .step-scene .scene-copy,
@@ -217,7 +322,7 @@ body.screenshot-mode .halo-tara-plane {
   position: absolute;
   inset: 0;
   z-index: 1;
-  transform: scale(1.08);
+  transform: scale(1.07);
   filter: blur(0px);
   transition:
     transform var(--step-dur) var(--step-ease),
@@ -231,7 +336,7 @@ body.screenshot-mode .halo-tara-plane {
 }
 
 .step-scene.is-exiting .scene-bg-wrap {
-  transform: scale(1.12);
+  transform: scale(1.11);
   filter: blur(6px);
 }
 
@@ -243,38 +348,38 @@ body.screenshot-mode .halo-tara-plane {
 }
 
 .bg-courtyard {
-  object-position: 62% 55%;
-  filter: brightness(1.16) contrast(1.05);
+  object-position: 64% 55%;
+  filter: brightness(1.14) contrast(1.05);
 }
 
-/* Flip frankincense macro horizontally so glowing bronze censer sits on right */
 .bg-frankincense {
   transform: scaleX(-1);
-  object-position: 42% 52%;
+  object-position: 38% 52%;
   filter: brightness(1.12) contrast(1.06);
 }
 
 .bg-colonnade {
-  object-position: 62% 50%;
-  filter: brightness(0.9) contrast(1.08);
+  object-position: 65% 50%;
+  filter: brightness(0.92) contrast(1.08);
 }
 
 .bg-pyro {
-  object-position: 32% 48%;
-  transform: scale(1.05) translateX(3.5%);
+  object-position: 36% 48%;
+  transform: scale(1.05) translateX(3%);
   filter: brightness(1.08) contrast(1.05);
 }
 
-/* Scene 0: Real Tara inside courtyard */
+/* Scene 0: Real Tara locked to shared --stage-focus-x */
 .hero-tara-plane {
   position: absolute;
-  right: 8%;
-  bottom: -2%;
-  width: min(47vw, 680px);
-  height: min(92dvh, 820px);
+  left: var(--stage-focus-x);
+  top: 53%;
+  height: min(90dvh, 56vw);
+  aspect-ratio: 1 / 1;
+  width: auto;
   z-index: 2;
   pointer-events: none;
-  transform: scale(1.05) translateY(14px);
+  transform: translate(-50%, -50%) scale(1.05);
   transition:
     transform var(--step-dur) var(--step-ease),
     filter var(--step-dur) var(--step-ease);
@@ -282,47 +387,45 @@ body.screenshot-mode .halo-tara-plane {
 }
 
 .step-scene-0.is-active .hero-tara-plane {
-  transform: scale(1.0) translateY(0);
+  transform: translate(-50%, -50%) scale(1.0);
   filter: blur(0px);
 }
 
 .step-scene-0.is-exiting .hero-tara-plane {
-  transform: scale(1.14) translateY(-10px);
+  transform: translate(-50%, -52%) scale(1.12);
   filter: blur(6px);
 }
 
 .hero-tara-plane img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 48%, #000 58%, transparent 96%);
-  mask-image: radial-gradient(ellipse 46% 50% at 50% 48%, #000 58%, transparent 96%);
+  object-fit: contain;
+  filter: saturate(1.14) contrast(1.05);
 }
 
 .ground-reflection {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  bottom: 0;
-  height: 14%;
+  left: 18%;
+  right: 18%;
+  bottom: 2%;
+  height: 13%;
   background: radial-gradient(ellipse at 50% 60%, rgba(235, 166, 78, 0.34) 0%, rgba(217, 121, 65, 0.12) 48%, transparent 78%);
   pointer-events: none;
   z-index: -1;
 }
 
-/* Scene 0 ONLY: Single wide stone framing arch (flies past camera on exit!) */
+/* Scene 0 ONLY: Single wide stone arch locked to exact same --stage-focus-x */
 .hero-arch-wrap {
   position: absolute;
-  left: 50%;
-  top: -8vh;
-  width: 122vw;
-  height: 116vh;
+  left: var(--stage-focus-x);
+  top: 50%;
+  width: max(124vw, 195dvh);
+  height: 116dvh;
   z-index: 3;
   pointer-events: none;
   opacity: 0.94;
-  transform: translateX(-42%) scale(1.04);
-  transform-origin: 58% 48%;
+  transform: translate(-50%, -50%) scale(1.04);
+  transform-origin: 50% 50%;
   transition:
     transform var(--step-dur) cubic-bezier(0.26, 0.08, 0.25, 1),
     opacity var(--step-dur) var(--step-ease);
@@ -331,31 +434,33 @@ body.screenshot-mode .halo-tara-plane {
 
 .step-scene-0.is-active .hero-arch-wrap {
   opacity: 0.94;
-  transform: translateX(-42%) scale(1.0);
+  transform: translate(-50%, -50%) scale(1.0);
 }
 
 .step-scene-0.is-exiting .hero-arch-wrap {
   opacity: 0;
-  transform: translateX(-42%) scale(2.45);
+  transform: translate(-50%, -50%) scale(2.35);
 }
 
 .hero-arch {
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
+  object-position: center center;
 }
 
-/* Scene 2: Single properly scaled Tara inside spark halo (screen blend) */
+/* Scene 2: Solid vivid Tara in spark halo (normal blend, ZERO ghosting!) */
 .halo-tara-plane {
   position: absolute;
-  right: 2%;
-  bottom: 0;
-  width: min(50vw, 720px);
-  height: min(88dvh, 780px);
+  left: var(--stage-focus-x);
+  top: 52%;
+  height: min(84dvh, 52vw);
+  aspect-ratio: 1 / 1;
+  width: auto;
   z-index: 2;
   pointer-events: none;
-  mix-blend-mode: screen;
-  transform: scale(1.06) translateY(18px);
+  mix-blend-mode: normal;
+  transform: translate(-50%, -50%) scale(1.05);
   transition:
     transform var(--step-dur) var(--step-ease),
     filter var(--step-dur) var(--step-ease);
@@ -363,12 +468,12 @@ body.screenshot-mode .halo-tara-plane {
 }
 
 .step-scene-2.is-active .halo-tara-plane {
-  transform: scale(1.0) translateY(0);
+  transform: translate(-50%, -50%) scale(1.0);
   filter: blur(0px);
 }
 
 .step-scene-2.is-exiting .halo-tara-plane {
-  transform: scale(1.14) translateY(-10px);
+  transform: translate(-50%, -52%) scale(1.12);
   filter: blur(6px);
 }
 
@@ -376,10 +481,7 @@ body.screenshot-mode .halo-tara-plane {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center bottom;
-  filter: contrast(1.18) brightness(1.08);
-  -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, #000 62%, transparent 98%);
-  mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, #000 62%, transparent 98%);
+  filter: saturate(1.12) contrast(1.05);
 }
 
 /* Calm reading scrim on left + subtle top bar vignette */
@@ -389,13 +491,13 @@ body.screenshot-mode .halo-tara-plane {
   z-index: 4;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(11,10,13,0.92) 0%, rgba(11,10,13,0.78) 30%, rgba(11,10,13,0.22) 54%, transparent 74%),
+    linear-gradient(90deg, rgba(11,10,13,0.92) 0%, rgba(11,10,13,0.78) 28%, rgba(11,10,13,0.20) 50%, transparent 70%),
     linear-gradient(0deg, rgba(11,10,13,0.82) 0%, rgba(11,10,13,0.18) 18%, transparent 32%, transparent 80%, rgba(11,10,13,0.72) 100%);
 }
 
 .scrim-pyro {
   background:
-    linear-gradient(90deg, rgba(11,10,13,0.92) 0%, rgba(11,10,13,0.74) 26%, rgba(11,10,13,0.16) 44%, transparent 62%),
+    linear-gradient(90deg, rgba(11,10,13,0.92) 0%, rgba(11,10,13,0.74) 25%, rgba(11,10,13,0.16) 44%, transparent 62%),
     linear-gradient(0deg, rgba(11,10,13,0.82) 0%, rgba(11,10,13,0.16) 18%, transparent 32%, transparent 78%, rgba(11,10,13,0.78) 100%);
 }
 
@@ -404,7 +506,7 @@ body.screenshot-mode .halo-tara-plane {
   position: absolute;
   left: max(64px, calc((100% - 1220px) / 2));
   top: 47%;
-  max-width: 500px;
+  max-width: min(500px, 42vw);
   z-index: 6;
   opacity: 0;
   transform: translate3d(0, calc(-50% + 24px), 0);
@@ -430,7 +532,7 @@ body.screenshot-mode .halo-tara-plane {
 .hero-copy h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.8rem, min(5.1vw, 9.2dvh), 4.9rem);
+  font-size: clamp(2.65rem, min(4.9vw, 9.2dvh), 4.9rem);
   line-height: 0.99;
   letter-spacing: -0.025em;
   color: var(--ink);
@@ -452,7 +554,7 @@ body.screenshot-mode .halo-tara-plane {
 .act-scene-copy h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.3rem, min(4.1vw, 7.2dvh), 3.8rem);
+  font-size: clamp(2.2rem, min(4vw, 7.2dvh), 3.8rem);
   line-height: 1.03;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -492,7 +594,7 @@ body.screenshot-mode .halo-tara-plane {
   pointer-events: none;
 }
 
-/* Bottom Centered Step Controls (NO backdrop-filter, NO numeric prefixes) */
+/* Bottom Centered Step Controls */
 .step-bar {
   position: absolute;
   bottom: 22px;
@@ -573,7 +675,7 @@ body.screenshot-mode .halo-tara-plane {
 }
 .section-intro p { margin-top: 18px; color: var(--muted); font-size: var(--text-body); max-width: 60ch; }
 
-/* Gallery */
+/* Gallery (fluid heights + per-card focal points) */
 .gallery-section {
   background: var(--bg-surface);
   border-top: 1px solid var(--gold-soft);
@@ -581,8 +683,8 @@ body.screenshot-mode .halo-tara-plane {
 }
 .gallery-grid-real {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  grid-auto-rows: 260px;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-auto-rows: clamp(245px, 21vw, 350px);
   gap: 18px;
 }
 .gallery-item {
@@ -596,9 +698,15 @@ body.screenshot-mode .halo-tara-plane {
 .gallery-item img {
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 28%;
   transition: transform 200ms ease-out;
 }
+.gallery-item img.pos-hero { object-position: 52% 40%; }
+.gallery-item img.pos-ignite { object-position: 50% 34%; }
+.gallery-item img.pos-halo { object-position: 54% 46%; }
+.gallery-item img.pos-wall { object-position: 52% 28%; }
+.gallery-item img.pos-fans { object-position: 50% 24%; }
+
 .gallery-item span {
   position: absolute;
   left: 16px; bottom: 14px;
@@ -734,52 +842,135 @@ body.screenshot-mode .halo-tara-plane {
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 200ms ease-out, transform 200ms ease-out; }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-/* Responsive */
-@media (max-width: 1024px) {
+/* Responsive Breakpoints */
+@media (max-width: 1240px) and (min-width: 961px) {
+  .step-theater { --stage-focus-x: 68%; }
+  .scene-copy { max-width: 430px; left: 40px; }
+}
+
+/* Tablet Portrait & Narrow Desktop Windows: Symmetric Centered Poster Layout */
+@media (max-width: 960px) {
   .site-header { padding: 16px 24px; }
   .site-header.scrolled { padding: 12px 24px; }
   .site-nav, .header-cta { display: none; }
   .menu-toggle { display: flex; }
 
-  .scene-copy { left: 32px; right: 32px; max-width: 500px; top: 46%; }
-  .hero-tara-plane { right: -2%; width: 78vw; height: 78dvh; }
-  .halo-tara-plane { right: -4%; width: 72vw; height: 72dvh; }
-  .bg-pyro { transform: scale(1.02) translateX(0); object-position: 50% 48%; }
+  .step-theater { --stage-focus-x: 50%; }
 
-  .gallery-grid-real { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; }
-  .gallery-item.span-tall { grid-column: span 2; grid-row: span 1; height: 320px; }
+  .hero-arch-wrap {
+    left: 50%;
+    top: 40%;
+    width: max(145vw, 115dvh);
+    height: 84dvh;
+    opacity: 0.72;
+  }
+  .step-scene-0.is-active .hero-arch-wrap { opacity: 0.72; }
+
+  .hero-tara-plane {
+    left: 50%;
+    top: 37%;
+    height: min(56dvh, 84vw);
+  }
+  .hero-tara-plane img {
+    -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, #000 50%, transparent 94%);
+    mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, #000 50%, transparent 94%);
+  }
+
+  .halo-tara-plane {
+    left: 50%;
+    top: 37%;
+    height: min(54dvh, 82vw);
+  }
+
+  .bg-courtyard { object-position: 50% 44%; }
+  .bg-frankincense { transform: scaleX(-1); object-position: 28% 36%; }
+  .bg-colonnade { object-position: 50% 42%; }
+  .bg-pyro { transform: none; object-position: 52% 36%; }
+
+  .copy-scrim,
+  .scrim-pyro {
+    background: linear-gradient(
+      0deg,
+      rgba(11,10,13,0.96) 0%,
+      rgba(11,10,13,0.88) 36%,
+      rgba(11,10,13,0.28) 62%,
+      rgba(11,10,13,0.72) 100%
+    );
+  }
+
+  .scene-copy {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 84px;
+    width: min(540px, calc(100% - 40px));
+    max-width: none;
+    text-align: center;
+    transform: translate3d(-50%, 18px, 0);
+  }
+  .step-scene.is-active .scene-copy { transform: translate3d(-50%, 0, 0); }
+  .step-scene.is-exiting .scene-copy { transform: translate3d(-50%, -16px, 0); }
+
+  .hero-lead,
+  .act-scene-copy p {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .scene-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .gallery-grid-real {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: clamp(230px, 32vw, 310px);
+  }
+  .gallery-item.span-tall {
+    grid-column: span 2;
+    grid-row: span 1;
+    height: clamp(300px, 44vw, 400px);
+  }
+
   .tier-grid, .safety-facts, .docs-grid { grid-template-columns: 1fr; }
   .config-bar { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
   .summary-col { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; }
 }
 
-@media (max-width: 640px) {
+/* Mobile Portrait */
+@media (max-width: 600px) {
   .site-header { padding: 14px 18px; gap: 14px; }
   .brand-mark img { height: 30px; }
   .brand-mark span { font-size: 1.12rem; letter-spacing: 0.16em; }
   .container { width: calc(100% - 36px); }
-  .scene-copy {
-    left: 18px; right: 18px;
-    top: auto; bottom: 92px;
-    transform: translate3d(0, 18px, 0);
-  }
-  .step-scene.is-active .scene-copy { transform: translate3d(0, 0, 0); }
-  .step-scene.is-exiting .scene-copy { transform: translate3d(0, -16px, 0); }
-  .hero-copy h1 { font-size: clamp(2.1rem, 9.2vw, 2.75rem); }
-  .act-scene-copy h2 { font-size: clamp(1.85rem, 8vw, 2.4rem); }
+
   .hero-arch-wrap { display: none; }
-  .hero-tara-plane { right: 50%; transform: translateX(50%) scale(1); width: 96vw; height: 68dvh; bottom: 26dvh; }
-  .step-scene-0.is-active .hero-tara-plane { transform: translateX(50%) scale(1); }
-  .step-scene-0.is-exiting .hero-tara-plane { transform: translateX(50%) scale(1.08); }
-  .halo-tara-plane { right: 50%; transform: translateX(50%); width: 92vw; height: 60dvh; bottom: 30dvh; }
-  .step-scene-2.is-active .halo-tara-plane { transform: translateX(50%); }
+  .hero-tara-plane { top: 34%; height: min(52dvh, 92vw); }
+  .halo-tara-plane { top: 34%; height: min(50dvh, 90vw); }
+
+  .scene-copy { bottom: 74px; width: calc(100% - 32px); }
+  .hero-copy h1 { font-size: clamp(1.95rem, 8.2vw, 2.55rem); }
+  .act-scene-copy h2 { font-size: clamp(1.75rem, 7.4vw, 2.25rem); }
+  .hero-lead, .act-scene-copy p { font-size: 0.95rem; line-height: 1.52; margin-top: 12px; }
+
   .step-bar { bottom: 14px; max-width: calc(100% - 20px); padding: 4px; gap: 4px; }
   .step-tabs { gap: 0; padding-inline: 2px; }
   .step-tab { padding: 8px 8px; font-size: 0.72rem; }
   .step-arrow { width: 32px; height: 32px; font-size: 0.92rem; }
   .step-next { padding: 8px 10px; font-size: 0.72rem; }
-  .gallery-grid-real { grid-template-columns: 1fr; grid-auto-rows: 260px; }
-  .gallery-item.span-tall { grid-column: span 1; height: 300px; }
+
+  .gallery-grid-real {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .gallery-item { aspect-ratio: 4 / 3.4; }
+  .gallery-item.span-tall {
+    grid-column: span 1;
+    aspect-ratio: 4 / 4.3;
+    height: auto;
+  }
+
   .section { padding: 72px 0; }
   .monolith-inner { margin-left: 18px; margin-right: 18px; padding: 72px 0; }
   .form-grid { grid-template-columns: 1fr; }
@@ -790,8 +981,13 @@ body.screenshot-mode .halo-tara-plane {
   .mode-toggle span { padding: 10px 8px; }
 }
 
+@media (max-width: 600px) and (max-height: 740px) {
+  .act-scene-copy p + p { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .fire-preloader { display: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .step-theater { height: auto; min-height: 0; }
   .step-scene { position: relative; opacity: 1 !important; visibility: visible !important; min-height: 520px; pointer-events: auto; }

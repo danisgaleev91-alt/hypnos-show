@@ -10,6 +10,164 @@
     document.body.classList.add('screenshot-mode');
   }
 
+  // Deferred Step 1–3 image hydration so Step 0 renders fast first
+  let deferredHydrated = false;
+  const hydrateDeferredScenes = () => {
+    if (deferredHydrated) return;
+    deferredHydrated = true;
+    document.querySelectorAll('img[data-defer-src]').forEach((img) => {
+      const targetSrc = img.dataset.deferSrc;
+      if (targetSrc) {
+        img.src = targetSrc;
+        img.removeAttribute('data-defer-src');
+      }
+    });
+  };
+
+  // ============================================================
+  // FIERY ORBITING-SPARK LOGO PRELOADER
+  // ============================================================
+  const preloader = document.getElementById('firePreloader');
+  const preloaderArc = document.getElementById('preloaderArc');
+  const preloaderCanvas = document.getElementById('preloaderSparks');
+
+  const hidePreloaderInstant = () => {
+    if (preloader) preloader.hidden = true;
+    hydrateDeferredScenes();
+  };
+
+  if (screenshotMode || reducedMotion || !preloader) {
+    hidePreloaderInstant();
+  } else {
+    const startTs = performance.now();
+    const MIN_SWEEP_MS = 850;
+    const MAX_WAIT_MS = 2800;
+    const ARC_CIRCUMFERENCE = 490;
+
+    const criticalImgs = Array.from(document.querySelectorAll('img[data-step0-asset]'));
+    let loadedCount = 0;
+    let finished = false;
+    let displayPct = 14;
+    let targetPct = 18;
+    let preloaderRaf = null;
+
+    const updateTargetPct = () => {
+      const ratio = criticalImgs.length ? loadedCount / criticalImgs.length : 1;
+      targetPct = Math.max(targetPct, 18 + ratio * 82);
+    };
+
+    criticalImgs.forEach((img) => {
+      if (img.complete) {
+        loadedCount += 1;
+      } else {
+        const done = () => {
+          loadedCount += 1;
+          updateTargetPct();
+        };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      }
+    });
+    updateTargetPct();
+
+    // Orbiting spark canvas inside preloader ring
+    const pCtx = preloaderCanvas ? preloaderCanvas.getContext('2d') : null;
+    const sparks = [];
+    let angle = -Math.PI / 2;
+    const cx = 130;
+    const cy = 130;
+    const orbitR = 78;
+
+    const closePreloader = () => {
+      if (finished) return;
+      finished = true;
+      targetPct = 100;
+      document.documentElement.style.setProperty('--load-pct', '100%');
+      if (preloaderArc) preloaderArc.style.strokeDashoffset = '0';
+      preloader.classList.add('is-done');
+      hydrateDeferredScenes();
+      setTimeout(() => {
+        if (preloaderRaf) cancelAnimationFrame(preloaderRaf);
+        preloader.hidden = true;
+      }, 500);
+    };
+
+    const tickPreloader = (now) => {
+      const elapsed = now - startTs;
+      const timeFloor = Math.min(96, 18 + (elapsed / MIN_SWEEP_MS) * 78);
+      const goal = loadedCount >= criticalImgs.length ? 100 : Math.min(92, Math.max(targetPct, timeFloor));
+      displayPct += (goal - displayPct) * 0.14;
+
+      document.documentElement.style.setProperty('--load-pct', `${Math.min(100, displayPct).toFixed(1)}%`);
+      if (preloaderArc) {
+        const offset = ARC_CIRCUMFERENCE * (1 - Math.min(1, displayPct / 100) * 0.88);
+        preloaderArc.style.strokeDashoffset = offset.toFixed(1);
+      }
+
+      if (pCtx) {
+        pCtx.clearRect(0, 0, 260, 260);
+        angle += 0.048;
+        const hx = cx + Math.cos(angle) * orbitR;
+        const hy = cy + Math.sin(angle) * orbitR;
+
+        // Shed 2 glowing amber embers from the orbiting flame head
+        for (let k = 0; k < 2; k++) {
+          if (sparks.length < 34) {
+            sparks.push({
+              x: hx + (Math.random() - 0.5) * 4,
+              y: hy + (Math.random() - 0.5) * 4,
+              vx: (Math.random() - 0.5) * 0.9 - Math.sin(angle) * 0.35,
+              vy: -0.4 - Math.random() * 1.15,
+              r: 1 + Math.random() * 2.1,
+              life: 1,
+              decay: 0.024 + Math.random() * 0.022,
+              gold: Math.random() > 0.35,
+            });
+          }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life -= s.decay;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          pCtx.beginPath();
+          pCtx.fillStyle = s.gold
+            ? `rgba(247, 206, 114, ${(s.life * 0.9).toFixed(3)})`
+            : `rgba(229, 118, 52, ${(s.life * 0.85).toFixed(3)})`;
+          pCtx.arc(s.x, s.y, s.r * (0.45 + s.life * 0.55), 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        // Orbiting bright spark head halo
+        const grad = pCtx.createRadialGradient(hx, hy, 0, hx, hy, 14);
+        grad.addColorStop(0, 'rgba(255, 244, 204, 0.98)');
+        grad.addColorStop(0.35, 'rgba(235, 166, 72, 0.72)');
+        grad.addColorStop(1, 'rgba(217, 102, 36, 0)');
+        pCtx.beginPath();
+        pCtx.fillStyle = grad;
+        pCtx.arc(hx, hy, 14, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+
+      if (!finished && ((loadedCount >= criticalImgs.length && elapsed >= MIN_SWEEP_MS) || elapsed >= MAX_WAIT_MS)) {
+        closePreloader();
+      }
+      if (!preloader.hidden) {
+        preloaderRaf = requestAnimationFrame(tickPreloader);
+      }
+    };
+
+    preloaderRaf = requestAnimationFrame(tickPreloader);
+  }
+
+  // ============================================================
+  // DISCRETE 4-STEP CINEMA CONTROLLER
+  // ============================================================
   const header = document.getElementById('siteHeader');
   const theater = document.getElementById('ceremony');
   const scenes = Array.from(document.querySelectorAll('.step-scene'));
@@ -31,7 +189,6 @@
   let exitTimers = [];
   let flashAnim = null;
 
-  // Hook injected by ember canvas controller for transition bursts
   let emitEmberBurst = () => {};
 
   const syncControls = (idx) => {
@@ -48,6 +205,7 @@
     exitTimers.forEach(clearTimeout);
     exitTimers = [];
     currentStep = Math.max(0, Math.min(MAX_STEP, idx));
+    if (currentStep > 0) hydrateDeferredScenes();
     scenes.forEach((scene, i) => {
       const active = i === currentStep;
       scene.classList.remove('is-exiting');
@@ -75,6 +233,8 @@
     if (target === currentStep) return;
     if (fromWheel && (stepLocked || !wheelSettled)) return;
     if (!fromWheel && stepLocked) return;
+
+    hydrateDeferredScenes();
 
     const outgoing = scenes[currentStep];
     const incoming = scenes[target];
@@ -108,22 +268,20 @@
     emitEmberBurst();
   };
 
-  // Update header scrolled style
   const updateHeader = () => {
     header?.classList.toggle('scrolled', window.scrollY > 40);
   };
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
 
-  // Initialize starting step
   if (forcedStep !== null || screenshotMode) {
+    hydrateDeferredScenes();
     setInstantStep(forcedStep ?? 0);
     document.body.id = 'screenshot-ready';
   } else {
     setInstantStep(0);
   }
 
-  // Controls: tabs, prev, next
   stepTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const idx = parseInt(tab.dataset.stepBtn || '0', 10);
@@ -140,17 +298,19 @@
     }
   });
 
-  // Discrete wheel handler with Mac trackpad inertia lock
   if (!reducedMotion && !screenshotMode) {
     window.addEventListener(
       'wheel',
       (e) => {
-        // Track idle gap so one MacBook trackpad flick strictly equals one step
         clearTimeout(wheelIdleTimer);
         wheelIdleTimer = setTimeout(() => {
           wheelSettled = true;
         }, WHEEL_IDLE_MS);
 
+        if (preloader && !preloader.hidden) {
+          e.preventDefault();
+          return;
+        }
         if (document.querySelector('dialog[open]')) return;
         const dy = e.deltaY;
         const y = window.scrollY;
@@ -166,7 +326,6 @@
       { passive: false }
     );
 
-    // Touch swipe handler on the theater stage
     let touchStartY = null;
     theater?.addEventListener(
       'touchstart',
@@ -193,7 +352,6 @@
       { passive: true }
     );
 
-    // Keyboard navigation when viewing the hero stage
     window.addEventListener('keydown', (e) => {
       if (window.scrollY > 20) return;
       if (document.querySelector('dialog[open]')) return;
@@ -214,7 +372,6 @@
     });
   }
 
-  // Anchor links below hero jump cleanly and mark step 3 ready for return scroll
   document.querySelectorAll('a[href="#gallery"], a[href="#formats"], a[href="#safety"]').forEach((link) => {
     link.addEventListener('click', () => {
       if (currentStep !== MAX_STEP) setInstantStep(MAX_STEP);

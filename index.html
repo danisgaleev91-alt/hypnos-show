@@ -11,17 +11,42 @@
 <meta property="og:url" content="https://hypnos.show/">
 <meta property="og:image" content="https://hypnos.show/assets/img/tara-hero-sparks.jpg">
 <link rel="canonical" href="https://hypnos.show/">
-<link rel="icon" type="image/png" href="assets/img/logo-eye-gold.png">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/nb-courtyard-stage.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/tara-hero-cutout.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+  <!-- FIERY ORBITING-SPARK LOGO PRELOADER (hidden in ?screenshot=1 & reduced-motion) -->
+  <div class="fire-preloader" id="firePreloader" aria-label="Загрузка Hypnos Show" role="status">
+    <div class="preloader-stage">
+      <canvas class="preloader-sparks" id="preloaderSparks" width="260" height="260" aria-hidden="true"></canvas>
+      <svg class="preloader-ring" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <linearGradient id="preloaderFireGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F7D68A"/>
+            <stop offset="55%" stop-color="#E2A452"/>
+            <stop offset="100%" stop-color="#D96E30"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="90" cy="90" r="78" fill="none" stroke="rgba(200,164,100,0.16)" stroke-width="1"/>
+        <circle class="ring-progress" id="preloaderArc" cx="90" cy="90" r="78" fill="none" stroke="url(#preloaderFireGrad)" stroke-width="2" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="416"/>
+      </svg>
+      <div class="preloader-emblem">
+        <img class="emblem-dim" src="assets/img/logo-eye-gold.webp" alt="">
+        <img class="emblem-lit" src="assets/img/logo-eye-gold.webp" alt="Hypnos Show">
+      </div>
+    </div>
+    <div class="preloader-wordmark">HYPNOS SHOW</div>
+  </div>
+
   <header class="site-header" id="siteHeader">
     <a class="brand-mark" href="#top" aria-label="Hypnos Show, к началу">
-      <img src="assets/img/logo-eye-gold.png" alt="Логотип Hypnos Show">
+      <img src="assets/img/logo-eye-gold.webp" alt="Логотип Hypnos Show" width="35" height="36">
       <span>HYPNOS SHOW</span>
     </a>
     <nav class="site-nav" aria-label="Разделы сайта">
@@ -47,21 +72,21 @@
   <main id="top">
 
     <!-- ==========================================================
-         V4: DISCRETE STEP-BY-STEP CINEMA STAGE (100dvh, 4 scenes)
+         V5: VIVID, FAST, FOCAL-AXIS CENTERED 4-STEP CINEMA STAGE
          ========================================================== -->
     <section class="step-theater" id="ceremony" aria-label="Сценарий огненной церемонии Hypnos Show">
 
-      <!-- Scene 0: Courtyard + Real Tara + Single Framing Stone Arch -->
+      <!-- Scene 0: Courtyard + Solid Vivid Real Tara + Single Framing Stone Arch -->
       <article class="step-scene step-scene-0 is-active" data-step="0" aria-hidden="false">
         <div class="scene-bg-wrap">
-          <img class="scene-bg bg-courtyard" src="assets/img/nb-courtyard-stage.jpg" alt="">
+          <img class="scene-bg bg-courtyard" data-step0-asset src="assets/img/nb-courtyard-stage.webp" fetchpriority="high" decoding="async" alt="">
         </div>
         <div class="hero-tara-plane">
           <div class="ground-reflection" aria-hidden="true"></div>
-          <img src="assets/img/tara-hero-cutout.png" alt="Тара, основательница Hypnos Show, с поднятыми пиротехническими факелами">
+          <img data-step0-asset src="assets/img/tara-hero-cutout.webp" fetchpriority="high" decoding="async" alt="Тара, основательница Hypnos Show, с поднятыми пиротехническими факелами">
         </div>
         <div class="hero-arch-wrap" aria-hidden="true">
-          <img class="hero-arch" src="assets/img/tunnel-arch-portal.png" alt="">
+          <img class="hero-arch" data-step0-asset src="assets/img/tunnel-arch-portal.webp" decoding="async" alt="">
         </div>
         <div class="copy-scrim" aria-hidden="true"></div>
         <div class="scene-copy hero-copy">
@@ -73,10 +98,10 @@
         </div>
       </article>
 
-      <!-- Scene 1: Clean Macro Frankincense Ritual (flipped so censer sits right) -->
+      <!-- Scene 1: Clean Macro Frankincense Ritual (deferred until Step 0 loads) -->
       <article class="step-scene step-scene-1" data-step="1" aria-hidden="true">
         <div class="scene-bg-wrap">
-          <img class="scene-bg bg-frankincense" src="assets/img/nb-frankincense-ritual.jpg" alt="Бронзовая курильница с дымящейся смолой оманского ладана">
+          <img class="scene-bg bg-frankincense" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-frankincense-ritual.webp" decoding="async" alt="Бронзовая курильница с дымящейся смолой оманского ладана">
         </div>
         <div class="copy-scrim" aria-hidden="true"></div>
         <div class="scene-copy act-scene-copy">
@@ -86,13 +111,13 @@
         </div>
       </article>
 
-      <!-- Scene 2: Fire Colonnade + Single Properly Scaled Tara in Spark Halo -->
+      <!-- Scene 2: Fire Colonnade + Solid Vivid Tara in Spark Halo (normal blend!) -->
       <article class="step-scene step-scene-2" data-step="2" aria-hidden="true">
         <div class="scene-bg-wrap">
-          <img class="scene-bg bg-colonnade" src="assets/img/nb-fire-colonnade.jpg" alt="">
+          <img class="scene-bg bg-colonnade" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-fire-colonnade.webp" decoding="async" alt="">
         </div>
         <div class="halo-tara-plane">
-          <img src="assets/img/tara-halo-cutout.png" alt="Тара внутри кольца золотых искр">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/tara-halo-cutout.webp" decoding="async" alt="Тара внутри кольца золотых искр">
         </div>
         <div class="copy-scrim" aria-hidden="true"></div>
         <div class="scene-copy act-scene-copy">
@@ -105,7 +130,7 @@
       <!-- Scene 3: Full Clean Pyro Finale -->
       <article class="step-scene step-scene-3" data-step="3" aria-hidden="true">
         <div class="scene-bg-wrap">
-          <img class="scene-bg bg-pyro" src="assets/img/nb-pyro-climax.jpg" alt="Финал шоу: силуэт артистки, оператор огнемёта, золотые фонтаны и залпы бураков">
+          <img class="scene-bg bg-pyro" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-pyro-climax.webp" decoding="async" alt="Финал шоу: силуэт артистки, оператор огнемёта, золотые фонтаны и залпы бураков">
         </div>
         <div class="copy-scrim scrim-pyro" aria-hidden="true"></div>
         <div class="scene-copy act-scene-copy">
@@ -144,24 +169,24 @@
         </div>
 
         <div class="gallery-grid gallery-grid-real">
-          <button class="gallery-item span-tall reveal" type="button" data-lightbox-src="assets/img/tara-hero-sparks.jpg" data-lightbox-caption="Тара в кульминации номера с двумя пиротехническими факелами и напольными фонтанами">
-            <img loading="lazy" src="assets/img/tara-hero-sparks.jpg" alt="Тара с поднятыми пиротехническими факелами">
+          <button class="gallery-item span-tall reveal" type="button" data-lightbox-src="assets/img/tara-hero-sparks.webp" data-lightbox-caption="Тара в кульминации номера с двумя пиротехническими факелами и напольными фонтанами">
+            <img class="pos-hero" loading="lazy" src="assets/img/tara-hero-sparks.webp" alt="Тара с поднятыми пиротехническими факелами">
             <span>Открыть кадр</span>
           </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-ritual-ignite.jpg" data-lightbox-caption="Зажжение ритуального огня перед выходом на площадку">
-            <img loading="lazy" src="assets/img/tara-ritual-ignite.jpg" alt="Тара зажигает ритуальный огонь">
+          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-ritual-ignite.webp" data-lightbox-caption="Зажжение ритуального огня перед выходом на площадку">
+            <img class="pos-ignite" loading="lazy" src="assets/img/tara-ritual-ignite.webp" alt="Тара зажигает ритуальный огонь">
             <span>Открыть кадр</span>
           </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-halo-sparks.jpg" data-lightbox-caption="Тара внутри кольца золотых пиротехнических искр">
-            <img loading="lazy" src="assets/img/tara-halo-sparks.jpg" alt="Золотое кольцо искр вокруг Тары">
+          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-halo-sparks.webp" data-lightbox-caption="Тара внутри кольца золотых пиротехнических искр">
+            <img class="pos-halo" loading="lazy" src="assets/img/tara-halo-sparks.webp" alt="Золотое кольцо искр вокруг Тары">
             <span>Открыть кадр</span>
           </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-fire-wall-hd.jpg" data-lightbox-caption="Живое пламя и профиль Тары под широкополой шляпой">
-            <img loading="lazy" src="assets/img/tara-fire-wall-hd.jpg" alt="Тара в стене живого огня">
+          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-fire-wall-hd.webp" data-lightbox-caption="Живое пламя и профиль Тары под широкополой шляпой">
+            <img class="pos-wall" loading="lazy" src="assets/img/tara-fire-wall-hd.webp" alt="Тара в стене живого огня">
             <span>Открыть кадр</span>
           </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/real-fans-noir.jpg" data-lightbox-caption="Чёрно-белый портрет Тары с огненными веерами">
-            <img loading="lazy" src="assets/img/real-fans-noir.jpg" alt="Огненные веера Hypnos Show">
+          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/real-fans-noir.webp" data-lightbox-caption="Чёрно-белый портрет Тары с огненными веерами">
+            <img class="pos-fans" loading="lazy" src="assets/img/real-fans-noir.webp" alt="Огненные веера Hypnos Show">
             <span>Открыть кадр</span>
           </button>
         </div>
@@ -288,7 +313,7 @@
 
     <!-- BURNING INSTALLATION FEATURE -->
     <section class="monolith-section" id="installation">
-      <img loading="lazy" class="monolith-bg" src="assets/img/nb-burning-monolith.jpg" alt="Горящая архитектурная арт-инсталляция на вилле">
+      <img class="monolith-bg" loading="lazy" src="assets/img/nb-burning-monolith.webp" alt="Горящая архитектурная арт-инсталляция на вилле">
       <div class="monolith-scrim"></div>
       <div class="container monolith-inner reveal">
         <h2>Ритуальное сожжение инсталляции</h2>
@@ -348,7 +373,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/img/logo-full-gold.png" alt="Hypnos Show">
+        <img src="assets/img/logo-full-gold.webp" alt="Hypnos Show" loading="lazy" width="240" height="162">
         <p>Москва · Барвиха · Выездные резиденции по России и за рубеж</p>
       </div>
       <div class="footer-contacts">
