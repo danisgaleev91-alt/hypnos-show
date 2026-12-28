@@ -44,16 +44,18 @@
     <div class="preloader-wordmark">HYPNOS SHOW</div>
   </div>
 
+  <!-- ALWAYS-VISIBLE TOP HEADER (duplicated quick navigation) -->
   <header class="site-header" id="siteHeader">
-    <a class="brand-mark" href="#top" aria-label="Hypnos Show, к началу">
+    <button class="brand-mark" type="button" data-goto-slide="0" aria-label="Hypnos Show, к первому экрану">
       <img src="assets/img/logo-eye-gold.webp" alt="Логотип Hypnos Show" width="35" height="36">
       <span>HYPNOS SHOW</span>
-    </a>
+    </button>
     <nav class="site-nav" aria-label="Разделы сайта">
-      <a href="#ceremony">Церемония</a>
-      <a href="#gallery">Кадры</a>
-      <a href="#formats">Форматы</a>
-      <a href="#safety">Безопасность</a>
+      <button type="button" class="nav-link is-active" data-goto-slide="0" data-nav-group="ceremony">Церемония</button>
+      <button type="button" class="nav-link" data-goto-slide="4" data-nav-group="4">Кадры</button>
+      <button type="button" class="nav-link" data-goto-slide="5" data-nav-group="5">Форматы</button>
+      <button type="button" class="nav-link" data-goto-slide="6" data-nav-group="6">Инсталляция</button>
+      <button type="button" class="nav-link" data-goto-slide="7" data-nav-group="7">Документы</button>
     </nav>
     <button class="header-cta" type="button" data-open-booking>Забронировать дату</button>
     <button class="menu-toggle" type="button" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
@@ -62,328 +64,345 @@
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer" hidden>
-    <a href="#ceremony">Церемония</a>
-    <a href="#gallery">Кадры</a>
-    <a href="#formats">Форматы</a>
-    <a href="#safety">Безопасность</a>
+    <button type="button" data-goto-slide="0">Мистерия</button>
+    <button type="button" data-goto-slide="1">Ладан</button>
+    <button type="button" data-goto-slide="2">Пластика</button>
+    <button type="button" data-goto-slide="3">Пиро-финал</button>
+    <button type="button" data-goto-slide="4">Кадры</button>
+    <button type="button" data-goto-slide="5">Форматы</button>
+    <button type="button" data-goto-slide="6">Инсталляция</button>
+    <button type="button" data-goto-slide="7">Документы</button>
     <button class="btn-primary" type="button" data-open-booking>Забронировать дату</button>
   </div>
 
-  <main id="top">
+  <!-- ==========================================================
+       V6: UNIFIED 8-SLIDE HORIZONTAL MORPHING CINEMA DECK
+       ========================================================== -->
+  <main class="deck-stage" id="deckStage" aria-label="Горизонтальная презентация Hypnos Show">
 
-    <!-- ==========================================================
-         V5: VIVID, FAST, FOCAL-AXIS CENTERED 4-STEP CINEMA STAGE
-         ========================================================== -->
-    <section class="step-theater" id="ceremony" aria-label="Сценарий огненной церемонии Hypnos Show">
-
-      <!-- Scene 0: Courtyard + Solid Vivid Real Tara + Single Framing Stone Arch -->
-      <article class="step-scene step-scene-0 is-active" data-step="0" aria-hidden="false">
-        <div class="scene-bg-wrap">
-          <img class="scene-bg bg-courtyard" data-step0-asset src="assets/img/nb-courtyard-stage.webp" fetchpriority="high" decoding="async" alt="">
-        </div>
-        <div class="hero-tara-plane">
-          <div class="ground-reflection" aria-hidden="true"></div>
-          <img data-step0-asset src="assets/img/tara-hero-cutout.webp" fetchpriority="high" decoding="async" alt="Тара, основательница Hypnos Show, с поднятыми пиротехническими факелами">
-        </div>
-        <div class="hero-arch-wrap" aria-hidden="true">
-          <img class="hero-arch" data-step0-asset src="assets/img/tunnel-arch-portal.webp" decoding="async" alt="">
-        </div>
-        <div class="copy-scrim" aria-hidden="true"></div>
-        <div class="scene-copy hero-copy">
-          <h1>Мистерия огня для закрытых событий</h1>
-          <p class="hero-lead">Авторская огненно-пиротехническая церемония с оманским ладаном, кутюрными образами и залпами бураков для вилл, резиденций и вечерних приёмов.</p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="#formats">Рассчитать формат церемонии</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Scene 1: Clean Macro Frankincense Ritual (deferred until Step 0 loads) -->
-      <article class="step-scene step-scene-1" data-step="1" aria-hidden="true">
-        <div class="scene-bg-wrap">
-          <img class="scene-bg bg-frankincense" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-frankincense-ritual.webp" decoding="async" alt="Бронзовая курильница с дымящейся смолой оманского ладана">
-        </div>
-        <div class="copy-scrim" aria-hidden="true"></div>
-        <div class="scene-copy act-scene-copy">
-          <h2>Оманский ладан и точка намерения</h2>
-          <p>До первой искры двор или терраса наполняется тёплым дымом смолы оманского ладана. Аромат и полумрак снимают суету банкета и собирают внимание каждого гостя.</p>
-          <p>В этот момент хозяева вечера или пара фиксируют личное намерение нового этапа. Огонь становится проводником, превращая финал праздника в личный ритуал.</p>
-        </div>
-      </article>
-
-      <!-- Scene 2: Fire Colonnade + Solid Vivid Tara in Spark Halo (normal blend!) -->
-      <article class="step-scene step-scene-2" data-step="2" aria-hidden="true">
-        <div class="scene-bg-wrap">
-          <img class="scene-bg bg-colonnade" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-fire-colonnade.webp" decoding="async" alt="">
-        </div>
-        <div class="halo-tara-plane">
-          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/tara-halo-cutout.webp" decoding="async" alt="Тара внутри кольца золотых искр">
-        </div>
-        <div class="copy-scrim" aria-hidden="true"></div>
-        <div class="scene-copy act-scene-copy">
-          <h2>Пластический театр и образы высокой моды</h2>
-          <p>В центре композиции один сильный персонаж, соединяющий хореографию, акробатику, актёрскую подачу и режиссуру движения.</p>
-          <p>Платья-кольчуги из металлической сетки со стразами и тёмные мантии ловят живой огонь и искры, создавая кинематографичную картинку для камер гостей.</p>
-        </div>
-      </article>
-
-      <!-- Scene 3: Full Clean Pyro Finale -->
-      <article class="step-scene step-scene-3" data-step="3" aria-hidden="true">
-        <div class="scene-bg-wrap">
-          <img class="scene-bg bg-pyro" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-pyro-climax.webp" decoding="async" alt="Финал шоу: силуэт артистки, оператор огнемёта, золотые фонтаны и залпы бураков">
-        </div>
-        <div class="copy-scrim scrim-pyro" aria-hidden="true"></div>
-        <div class="scene-copy act-scene-copy">
-          <h2>Огнемёт, периметр фонтанов и бураки</h2>
-          <p>К финалу напряжение нарастает вместе с музыкой. Вступает выделенный оператор ручного огнемёта, загорается линия золотых фонтанов, а кульминацию замыкают синхронные вертикальные залпы бураков.</p>
-          <div class="scene-actions">
-            <a class="btn-primary" href="#formats">Перейти к расчёту сметы</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Transient warm amber flash + ember burst canvas -->
-      <div class="transition-flash" id="transitionFlash" aria-hidden="true"></div>
-      <canvas class="ember-canvas" id="emberCanvas" aria-hidden="true"></canvas>
-
-      <!-- Centered Discrete Step Controls -->
-      <nav class="step-bar" aria-label="Переключение сцен церемонии">
-        <button class="step-arrow" type="button" id="stepPrev" aria-label="Предыдущая сцена" disabled>←</button>
-        <div class="step-tabs" role="tablist" aria-label="Сцены">
-          <button class="step-tab is-active" type="button" role="tab" aria-selected="true" data-step-btn="0">Мистерия</button>
-          <button class="step-tab" type="button" role="tab" aria-selected="false" data-step-btn="1">Ладан</button>
-          <button class="step-tab" type="button" role="tab" aria-selected="false" data-step-btn="2">Пластика</button>
-          <button class="step-tab" type="button" role="tab" aria-selected="false" data-step-btn="3">Пиро-финал</button>
-        </div>
-        <button class="step-next" type="button" id="stepNext">Далее →</button>
-      </nav>
-
-    </section>
-
-    <!-- REAL ARCHIVE GALLERY -->
-    <section class="section gallery-section" id="gallery">
-      <div class="container">
-        <div class="section-intro">
-          <h2>Живые кадры выступлений Тары</h2>
-          <p>Документальная съёмка с реальных площадок. Нажмите на любой снимок, чтобы рассмотреть детали света, пламени и искр крупнее.</p>
-        </div>
-
-        <div class="gallery-grid gallery-grid-real">
-          <button class="gallery-item span-tall reveal" type="button" data-lightbox-src="assets/img/tara-hero-sparks.webp" data-lightbox-caption="Тара в кульминации номера с двумя пиротехническими факелами и напольными фонтанами">
-            <img class="pos-hero" loading="lazy" src="assets/img/tara-hero-sparks.webp" alt="Тара с поднятыми пиротехническими факелами">
-            <span>Открыть кадр</span>
-          </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-ritual-ignite.webp" data-lightbox-caption="Зажжение ритуального огня перед выходом на площадку">
-            <img class="pos-ignite" loading="lazy" src="assets/img/tara-ritual-ignite.webp" alt="Тара зажигает ритуальный огонь">
-            <span>Открыть кадр</span>
-          </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-halo-sparks.webp" data-lightbox-caption="Тара внутри кольца золотых пиротехнических искр">
-            <img class="pos-halo" loading="lazy" src="assets/img/tara-halo-sparks.webp" alt="Золотое кольцо искр вокруг Тары">
-            <span>Открыть кадр</span>
-          </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/tara-fire-wall-hd.webp" data-lightbox-caption="Живое пламя и профиль Тары под широкополой шляпой">
-            <img class="pos-wall" loading="lazy" src="assets/img/tara-fire-wall-hd.webp" alt="Тара в стене живого огня">
-            <span>Открыть кадр</span>
-          </button>
-          <button class="gallery-item reveal" type="button" data-lightbox-src="assets/img/real-fans-noir.webp" data-lightbox-caption="Чёрно-белый портрет Тары с огненными веерами">
-            <img class="pos-fans" loading="lazy" src="assets/img/real-fans-noir.webp" alt="Огненные веера Hypnos Show">
-            <span>Открыть кадр</span>
-          </button>
+    <!-- Slide 0: Мистерия (Courtyard + Solid Vivid Tara + Single Framing Arch) -->
+    <section class="deck-slide deck-slide-0 is-active" data-slide="0" aria-label="Мистерия" aria-hidden="false">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-courtyard" data-step0-asset src="assets/img/nb-courtyard-stage.webp" fetchpriority="high" decoding="async" alt="">
+      </div>
+      <div class="hero-tara-plane">
+        <div class="ground-reflection" aria-hidden="true"></div>
+        <img data-step0-asset src="assets/img/tara-hero-cutout.webp" fetchpriority="high" decoding="async" alt="Тара, основательница Hypnos Show, с поднятыми пиротехническими факелами">
+      </div>
+      <div class="hero-arch-wrap" aria-hidden="true">
+        <img class="hero-arch" data-step0-asset src="assets/img/tunnel-arch-portal.webp" decoding="async" alt="">
+      </div>
+      <div class="copy-scrim" aria-hidden="true"></div>
+      <div class="scene-copy hero-copy">
+        <h1>Мистерия огня для закрытых событий</h1>
+        <p class="hero-lead">Авторская огненно-пиротехническая церемония с оманским ладаном, кутюрными образами и залпами бураков для вилл, резиденций и вечерних приёмов.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" type="button" data-goto-slide="5">Рассчитать формат церемонии</button>
         </div>
       </div>
     </section>
 
-    <!-- FORMATS & INTERACTIVE CALCULATOR -->
-    <section class="section formats-section" id="formats">
-      <div class="container">
-        <div class="formats-head">
-          <div class="section-intro">
-            <h2>Форматы и расчёт церемонии</h2>
-            <p>Выберите тип обращения, масштаб постановки и дополнительные модули, чтобы получить ориентир сметы и передать готовый бриф в Telegram.</p>
-          </div>
+    <!-- Slide 1: Ладан -->
+    <section class="deck-slide deck-slide-1" data-slide="1" aria-label="Ладан" aria-hidden="true">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-frankincense" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-frankincense-ritual.webp" decoding="async" alt="Бронзовая курильница с дымящейся смолой оманского ладана">
+      </div>
+      <div class="copy-scrim" aria-hidden="true"></div>
+      <div class="scene-copy act-scene-copy">
+        <h2>Оманский ладан и точка намерения</h2>
+        <p>До первой искры двор или терраса наполняется тёплым дымом смолы оманского ладана. Аромат и полумрак снимают суету банкета и собирают внимание каждого гостя.</p>
+        <p>В этот момент хозяева вечера или пара фиксируют личное намерение нового этапа. Огонь становится проводником, превращая финал праздника в личный ритуал.</p>
+      </div>
+    </section>
 
-          <fieldset class="mode-toggle" aria-label="Тип заказа">
-            <label>
-              <input type="radio" name="priceMode" value="direct" checked>
-              <span>Частное событие</span>
-            </label>
-            <label>
-              <input type="radio" name="priceMode" value="agency">
-              <span>Для агентств (B2B)</span>
-            </label>
-          </fieldset>
+    <!-- Slide 2: Пластика (Fire Colonnade + Solid Vivid Tara in Spark Halo) -->
+    <section class="deck-slide deck-slide-2" data-slide="2" aria-label="Пластика" aria-hidden="true">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-colonnade" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-fire-colonnade.webp" decoding="async" alt="">
+      </div>
+      <div class="halo-tara-plane">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/tara-halo-cutout.webp" decoding="async" alt="Тара внутри кольца золотых искр">
+      </div>
+      <div class="copy-scrim" aria-hidden="true"></div>
+      <div class="scene-copy act-scene-copy">
+        <h2>Пластический театр и образы высокой моды</h2>
+        <p>В центре композиции один сильный персонаж, соединяющий хореографию, акробатику, актёрскую подачу и режиссуру движения.</p>
+        <p>Платья-кольчуги из металлической сетки со стразами и тёмные мантии ловят живой огонь и искры, создавая кинематографичную картинку для камер гостей.</p>
+      </div>
+    </section>
+
+    <!-- Slide 3: Пиро-финал -->
+    <section class="deck-slide deck-slide-3" data-slide="3" aria-label="Пиро-финал" aria-hidden="true">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-pyro" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-pyro-climax.webp" decoding="async" alt="Финал шоу: силуэт артистки, оператор огнемёта, золотые фонтаны и залпы бураков">
+      </div>
+      <div class="copy-scrim scrim-pyro" aria-hidden="true"></div>
+      <div class="scene-copy act-scene-copy">
+        <h2>Огнемёт, периметр фонтанов и бураки</h2>
+        <p>К финалу напряжение нарастает вместе с музыкой. Вступает выделенный оператор ручного огнемёта, загорается линия золотых фонтанов, а кульминацию замыкают синхронные вертикальные залпы бураков.</p>
+        <div class="scene-actions">
+          <button class="btn-primary" type="button" data-goto-slide="5">Перейти к расчёту сметы</button>
         </div>
+      </div>
+    </section>
 
-        <div class="tier-grid" id="tierGrid">
-          <label class="tier-card" data-tier="chamber">
-            <input class="sr-only" type="radio" name="selectedTier" value="chamber">
-            <div class="tier-top">
-              <span class="tier-kind">Камерная мистерия</span>
-              <h3>Chamber Ceremony</h3>
-              <div class="tier-price" data-price-el>65 000 ₽</div>
-              <div class="tier-meta-note" data-note-el>Прямая стоимость без посредников</div>
-            </div>
-            <ul class="tier-list">
-              <li>1 артист-хедлайнер и 1 техник безопасности</li>
-              <li>8-10 минут непрерывного действия</li>
-              <li>Аромат оманского ладана и ритуал намерения</li>
-              <li>Огненный реквизит и ручная искровая пиротехника</li>
-              <li>Площадка от 6 × 6 м, монтаж за 60 минут</li>
-            </ul>
-            <span class="tier-select-indicator" data-indicator>Выбрать формат</span>
-          </label>
-
-          <label class="tier-card selected" data-tier="pyro">
-            <input class="sr-only" type="radio" name="selectedTier" value="pyro" checked>
-            <div class="tier-top">
-              <span class="tier-kind">Флагман с огнемётом и бураками</span>
-              <h3>Pyro Climax</h3>
-              <div class="tier-price" data-price-el>140 000 ₽</div>
-              <div class="tier-meta-note" data-note-el>Включает работу огнемётчика и пиротехника</div>
-            </div>
-            <ul class="tier-list">
-              <li>1 артист-хедлайнер, оператор огнемёта и пиротехник на пультах</li>
-              <li>10-12 минут непрерывного действия</li>
-              <li>Оманский ладан и драматургическая завязка</li>
-              <li>Акценты ручным огнемётом и линия фонтанов</li>
-              <li>Синхронный финал с вертикальными залпами бураков</li>
-            </ul>
-            <span class="tier-select-indicator" data-indicator>Выбрано</span>
-          </label>
-
-          <label class="tier-card" data-tier="estate">
-            <input class="sr-only" type="radio" name="selectedTier" value="estate">
-            <div class="tier-top">
-              <span class="tier-kind">Виллы, резиденции и закрытые ужины</span>
-              <h3>Fire Opera · Estate</h3>
-              <div class="tier-price" data-price-el>от 240 000 ₽</div>
-              <div class="tier-meta-note" data-note-el>Индивидуальная смета под резиденцию до 450 000+ ₽</div>
-            </div>
-            <ul class="tier-list">
-              <li>2-3 артиста в кутюрных кольчугах и мантиях</li>
-              <li>Оператор огнемёта и лицензированный пиротехник IV-V класса</li>
-              <li>12-15 минут, расширенный пиротехнический периметр</li>
-              <li>Защита газона и камня, уборка территории за 20 минут</li>
-              <li>Осмотр площадки заранее и работа под NDA</li>
-            </ul>
-            <span class="tier-select-indicator" data-indicator>Выбрать формат</span>
-          </label>
-        </div>
-
-        <div class="config-bar">
-          <div class="addons-col">
-            <h3>Дополнительные модули</h3>
-            <div class="addon-list">
-              <label class="addon-row">
-                <input type="checkbox" name="addon" value="monolith" data-cost-direct="95000" data-cost-agency="95000" data-label="Ритуальное сожжение арт-инсталляции">
-                <span class="addon-text">
-                  <strong>Ритуальное сожжение арт-инсталляции</strong>
-                  <small>Сборка, доставка и защитный подиум под объект до 3.5 м</small>
-                </span>
-                <span class="addon-price">от 95 000 ₽</span>
-              </label>
-              <label class="addon-row">
-                <input type="checkbox" name="addon" value="portal" data-cost-direct="35000" data-cost-agency="35000" data-label="Искровой портал встречи гостей">
-                <span class="addon-text">
-                  <strong>Искровой портал встречи гостей</strong>
-                  <small>Дорожка из 6-10 холодных фонтанов на вход или вынос торта</small>
-                </span>
-                <span class="addon-price">+35 000 ₽</span>
-              </label>
-              <label class="addon-row">
-                <input type="checkbox" name="addon" value="sound" data-cost-direct="30000" data-cost-agency="30000" data-label="Индивидуальный саунд-дизайн и образ">
-                <span class="addon-text">
-                  <strong>Индивидуальный саунд-дизайн и образ</strong>
-                  <small>Сведение трека под таймкод и адаптация костюмов к дресс-коду</small>
-                </span>
-                <span class="addon-price">+30 000 ₽</span>
-              </label>
-            </div>
+    <!-- Slide 4: Кадры (Live Gallery fitted to 100dvh) -->
+    <section class="deck-slide deck-slide-4 deck-panel" data-slide="4" aria-label="Кадры" aria-hidden="true">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-panel-dim" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-courtyard-stage.webp" decoding="async" alt="">
+      </div>
+      <div class="panel-scrim" aria-hidden="true"></div>
+      <div class="slide-scroll">
+        <div class="slide-inner gallery-inner">
+          <div class="panel-head">
+            <h2>Живые кадры выступлений Тары</h2>
+            <p>Документальная съёмка с реальных площадок. Нажмите на любой снимок, чтобы рассмотреть детали света, пламени и искр крупнее.</p>
           </div>
-
-          <div class="summary-col">
-            <div class="summary-label">Ориентир сметы</div>
-            <div class="summary-total" id="summaryTotal">140 000 ₽</div>
-            <div class="summary-detail" id="summaryDetail">Pyro Climax · прямой заказ</div>
-            <button class="btn-primary summary-btn" type="button" data-open-booking>Передать расчёт и узнать дату</button>
+          <div class="gallery-grid gallery-grid-real">
+            <button class="gallery-item span-tall" type="button" data-lightbox-src="assets/img/tara-hero-sparks.webp" data-lightbox-caption="Тара в кульминации номера с двумя пиротехническими факелами и напольными фонтанами">
+              <img class="pos-hero" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/tara-hero-sparks.webp" decoding="async" alt="Тара с поднятыми пиротехническими факелами">
+              <span>Открыть кадр</span>
+            </button>
+            <button class="gallery-item" type="button" data-lightbox-src="assets/img/tara-ritual-ignite.webp" data-lightbox-caption="Зажжение ритуального огня перед выходом на площадку">
+              <img class="pos-ignite" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/tara-ritual-ignite.webp" decoding="async" alt="Тара зажигает ритуальный огонь">
+              <span>Открыть кадр</span>
+            </button>
+            <button class="gallery-item" type="button" data-lightbox-src="assets/img/tara-halo-sparks.webp" data-lightbox-caption="Тара внутри кольца золотых пиротехнических искр">
+              <img class="pos-halo" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/tara-halo-sparks.webp" decoding="async" alt="Золотое кольцо искр вокруг Тары">
+              <span>Открыть кадр</span>
+            </button>
+            <button class="gallery-item" type="button" data-lightbox-src="assets/img/tara-fire-wall-hd.webp" data-lightbox-caption="Живое пламя и профиль Тары под широкополой шляпой">
+              <img class="pos-wall" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/tara-fire-wall-hd.webp" decoding="async" alt="Тара в стене живого огня">
+              <span>Открыть кадр</span>
+            </button>
+            <button class="gallery-item" type="button" data-lightbox-src="assets/img/real-fans-noir.webp" data-lightbox-caption="Чёрно-белый портрет Тары с огненными веерами">
+              <img class="pos-fans" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/real-fans-noir.webp" decoding="async" alt="Огненные веера Hypnos Show">
+              <span>Открыть кадр</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BURNING INSTALLATION FEATURE -->
-    <section class="monolith-section" id="installation">
-      <img class="monolith-bg" loading="lazy" src="assets/img/nb-burning-monolith.webp" alt="Горящая архитектурная арт-инсталляция на вилле">
-      <div class="monolith-scrim"></div>
-      <div class="container monolith-inner reveal">
+    <!-- Slide 5: Форматы и калькулятор (Compact luxury layout fitting 100dvh) -->
+    <section class="deck-slide deck-slide-5 deck-panel" data-slide="5" aria-label="Форматы" aria-hidden="true">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-panel-dim-deep" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-fire-colonnade.webp" decoding="async" alt="">
+      </div>
+      <div class="panel-scrim" aria-hidden="true"></div>
+      <div class="slide-scroll">
+        <div class="slide-inner formats-inner">
+          <div class="formats-head">
+            <div class="panel-head">
+              <h2>Форматы и расчёт церемонии</h2>
+              <p>Выберите формат и модули для расчёта сметы и отправки брифа в Telegram.</p>
+            </div>
+            <fieldset class="mode-toggle" aria-label="Тип заказа">
+              <label>
+                <input type="radio" name="priceMode" value="direct" checked>
+                <span>Частное событие</span>
+              </label>
+              <label>
+                <input type="radio" name="priceMode" value="agency">
+                <span>Для агентств (B2B)</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="tier-grid" id="tierGrid">
+            <label class="tier-card" data-tier="chamber">
+              <input class="sr-only" type="radio" name="selectedTier" value="chamber">
+              <div class="tier-top">
+                <span class="tier-kind">Камерная мистерия</span>
+                <h3>Chamber Ceremony</h3>
+                <div class="tier-price" data-price-el>65 000 ₽</div>
+                <div class="tier-meta-note" data-note-el>Прямая стоимость без посредников</div>
+              </div>
+              <ul class="tier-list">
+                <li>1 артист и 1 техник безопасности</li>
+                <li>8-10 минут непрерывного действия</li>
+                <li>Оманский ладан и ритуал намерения</li>
+                <li>Огненный реквизит и ручные искры</li>
+              </ul>
+              <span class="tier-select-indicator" data-indicator>Выбрать формат</span>
+            </label>
+
+            <label class="tier-card selected" data-tier="pyro">
+              <input class="sr-only" type="radio" name="selectedTier" value="pyro" checked>
+              <div class="tier-top">
+                <span class="tier-kind">Флагман с огнемётом и бураками</span>
+                <h3>Pyro Climax</h3>
+                <div class="tier-price" data-price-el>140 000 ₽</div>
+                <div class="tier-meta-note" data-note-el>Включает работу огнемётчика и пиротехника</div>
+              </div>
+              <ul class="tier-list">
+                <li>Артист, огнемётчик и пиротехник</li>
+                <li>10-12 минут, ладан и драматургия</li>
+                <li>Ручной огнемёт и линия фонтанов</li>
+                <li>Синхронные вертикальные залпы бураков</li>
+              </ul>
+              <span class="tier-select-indicator" data-indicator>Выбрано</span>
+            </label>
+
+            <label class="tier-card" data-tier="estate">
+              <input class="sr-only" type="radio" name="selectedTier" value="estate">
+              <div class="tier-top">
+                <span class="tier-kind">Виллы, резиденции и закрытые ужины</span>
+                <h3>Fire Opera · Estate</h3>
+                <div class="tier-price" data-price-el>от 240 000 ₽</div>
+                <div class="tier-meta-note" data-note-el>Смета под резиденцию до 450 000+ ₽</div>
+              </div>
+              <ul class="tier-list">
+                <li>2-3 артиста в кутюрных кольчугах</li>
+                <li>Огнемётчик и лицензия IV-V класса</li>
+                <li>12-15 минут, расширенный периметр</li>
+                <li>Защита газона, уборка за 20 мин, NDA</li>
+              </ul>
+              <span class="tier-select-indicator" data-indicator>Выбрать формат</span>
+            </label>
+          </div>
+
+          <div class="config-bar">
+            <div class="addons-col">
+              <div class="addon-list">
+                <label class="addon-row">
+                  <input type="checkbox" name="addon" value="monolith" data-cost-direct="95000" data-cost-agency="95000" data-label="Ритуальное сожжение арт-инсталляции">
+                  <span class="addon-text">
+                    <strong>Сожжение инсталляции</strong>
+                    <small>До 3.5 м + подиум · от 95 000 ₽</small>
+                  </span>
+                </label>
+                <label class="addon-row">
+                  <input type="checkbox" name="addon" value="portal" data-cost-direct="35000" data-cost-agency="35000" data-label="Искровой портал встречи гостей">
+                  <span class="addon-text">
+                    <strong>Искровой портал</strong>
+                    <small>6-10 фонтанов · +35 000 ₽</small>
+                  </span>
+                </label>
+                <label class="addon-row">
+                  <input type="checkbox" name="addon" value="sound" data-cost-direct="30000" data-cost-agency="30000" data-label="Индивидуальный саунд-дизайн и образ">
+                  <span class="addon-text">
+                    <strong>Саунд-дизайн и образ</strong>
+                    <small>Таймкод + дресс-код · +30 000 ₽</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+            <div class="summary-col">
+              <div class="summary-info">
+                <div class="summary-label">Ориентир сметы</div>
+                <div class="summary-total" id="summaryTotal">140 000 ₽</div>
+                <div class="summary-detail" id="summaryDetail">Pyro Climax · прямой заказ</div>
+              </div>
+              <button class="btn-primary summary-btn" type="button" data-open-booking>Передать расчёт и дату</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Инсталляция (Full-bleed Burning Monolith) -->
+    <section class="deck-slide deck-slide-6" data-slide="6" aria-label="Инсталляция" aria-hidden="true">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-monolith" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-burning-monolith.webp" decoding="async" alt="Горящая архитектурная арт-инсталляция на вилле">
+      </div>
+      <div class="copy-scrim" aria-hidden="true"></div>
+      <div class="scene-copy act-scene-copy">
         <h2>Ритуальное сожжение инсталляции</h2>
-        <p>Для главных дат создаётся архитектурный символ перехода высотой до 3.5 метров. Он устанавливается на негорючий подиум и зажигается лично хозяевами вечера или парой в финале церемонии. Производство, доставка и полная уборка остаются на стороне команды.</p>
-        <button class="btn-outline" type="button" data-open-booking>Обсудить эскиз объекта</button>
-      </div>
-    </section>
-
-    <!-- SAFETY & DOWNLOADABLE DOCUMENTS -->
-    <section class="section safety-section" id="safety">
-      <div class="container">
-        <div class="section-intro">
-          <h2>Стандарт резиденций и документы</h2>
-          <p>Готовые материалы для быстрой пересылки клиенту, свадебному организатору, управляющему особняка или службе безопасности.</p>
-        </div>
-
-        <div class="safety-facts">
-          <div class="fact-item">
-            <h3>Защита газона и камня</h3>
-            <p>Стелем негорючие настилы и металлические поддоны под заправку. После финала убираем гильзы и золу за 20 минут.</p>
-          </div>
-          <div class="fact-item">
-            <h3>Сертификаты и допуски</h3>
-            <p>Работаем по ТР ТС 006/2011. На высотные бураки и масштабные залпы IV-V класса подключается лицензированный подряд Минпромторга.</p>
-          </div>
-          <div class="fact-item">
-            <h3>Конфиденциальность и NDA</h3>
-            <p>Подписываем соглашение о неразглашении для частных резиденций. Не публикуем кадры территории и гостей без письменного согласия.</p>
-          </div>
-        </div>
-
-        <div class="docs-grid">
-          <a class="doc-card" href="assets/docs/Hypnos_Show_VIP_Fire_Opera_2027.pdf" target="_blank" rel="noopener">
-            <span class="doc-kind">Презентация · 8 слайдов PDF</span>
-            <h3>VIP Fire Opera Lookbook</h3>
-            <p>Для частных заказчиков, вилл, резиденций и закрытых ужинов.</p>
-            <span class="doc-action">Открыть PDF</span>
-          </a>
-          <a class="doc-card" href="assets/docs/Hypnos_Show_B2B_Agency_Kit_2027.pdf" target="_blank" rel="noopener">
-            <span class="doc-kind">Медиа-кит · 6 слайдов PDF</span>
-            <h3>B2B Agency Kit</h3>
-            <p>Тарифы с комиссией 15%, техпараметры и доп-модули для агентств.</p>
-            <span class="doc-action">Открыть PDF</span>
-          </a>
-          <a class="doc-card" href="assets/docs/Hypnos_Show_Safety_Tech_Rider_2027.pdf" target="_blank" rel="noopener">
-            <span class="doc-kind">Регламент · 1 страница А4 PDF</span>
-            <h3>Паспорт безопасности и райдер</h3>
-            <p>Зоны безопасности, пожарные средства, звук и чек-лист для СБ площадки.</p>
-            <span class="doc-action">Открыть PDF</span>
-          </a>
+        <p>Для главных дат создаётся архитектурный символ перехода высотой до 3.5 метров. Он устанавливается на негорючий подиум и зажигается лично хозяевами вечера или парой в финале церемонии.</p>
+        <p>Производство, доставка и полная уборка территории остаются на стороне команды.</p>
+        <div class="scene-actions">
+          <button class="btn-outline" type="button" data-open-booking>Обсудить эскиз объекта</button>
         </div>
       </div>
     </section>
+
+    <!-- Slide 7: Документы и контакты -->
+    <section class="deck-slide deck-slide-7 deck-panel" data-slide="7" aria-label="Документы" aria-hidden="true">
+      <div class="slide-bg-wrap">
+        <img class="scene-bg bg-panel-dim-deep" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-defer-src="assets/img/nb-frankincense-ritual.webp" decoding="async" alt="">
+      </div>
+      <div class="panel-scrim" aria-hidden="true"></div>
+      <div class="slide-scroll">
+        <div class="slide-inner docs-inner">
+          <div class="panel-head">
+            <h2>Стандарт резиденций и документы</h2>
+            <p>Готовые материалы для быстрой пересылки клиенту, свадебному организатору, управляющему особняка или службе безопасности.</p>
+          </div>
+
+          <div class="safety-facts">
+            <div class="fact-item">
+              <h3>Защита газона и камня</h3>
+              <p>Стелем негорючие настилы и металлические поддоны. Убираем гильзы и золу за 20 минут.</p>
+            </div>
+            <div class="fact-item">
+              <h3>Сертификаты и допуски</h3>
+              <p>ТР ТС 006/2011. На бураки и залпы IV-V класса подключается лицензированный подряд Минпромторга.</p>
+            </div>
+            <div class="fact-item">
+              <h3>Конфиденциальность и NDA</h3>
+              <p>Соглашение о неразглашении для частных резиденций. Не публикуем кадры без согласия.</p>
+            </div>
+          </div>
+
+          <div class="docs-grid">
+            <a class="doc-card" href="assets/docs/Hypnos_Show_VIP_Fire_Opera_2027.pdf" target="_blank" rel="noopener">
+              <span class="doc-kind">Презентация · 8 слайдов PDF</span>
+              <h3>VIP Fire Opera Lookbook</h3>
+              <p>Для частных заказчиков, вилл, резиденций и закрытых ужинов.</p>
+              <span class="doc-action">Открыть PDF</span>
+            </a>
+            <a class="doc-card" href="assets/docs/Hypnos_Show_B2B_Agency_Kit_2027.pdf" target="_blank" rel="noopener">
+              <span class="doc-kind">Медиа-кит · 6 слайдов PDF</span>
+              <h3>B2B Agency Kit</h3>
+              <p>Тарифы с комиссией 15%, техпараметры и доп-модули для агентств.</p>
+              <span class="doc-action">Открыть PDF</span>
+            </a>
+            <a class="doc-card" href="assets/docs/Hypnos_Show_Safety_Tech_Rider_2027.pdf" target="_blank" rel="noopener">
+              <span class="doc-kind">Регламент · 1 страница А4 PDF</span>
+              <h3>Паспорт безопасности и райдер</h3>
+              <p>Зоны безопасности, пожарные средства, звук и чек-лист для СБ.</p>
+              <span class="doc-action">Открыть PDF</span>
+            </a>
+          </div>
+
+          <div class="contacts-strip">
+            <div class="footer-brand">
+              <img src="assets/img/logo-full-gold.webp" alt="Hypnos Show" decoding="async" width="160" height="108">
+              <p>Москва · Барвиха · Выездные резиденции по России и за рубеж</p>
+            </div>
+            <div class="footer-contacts">
+              <a href="https://t.me/taratiana" target="_blank" rel="noopener">Telegram @taratiana</a>
+              <a href="tel:+79164402262">+7 916 440-22-62</a>
+              <a href="mailto:tara.hypnos@gmail.com">tara.hypnos@gmail.com</a>
+              <span>hypnos.show</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directional warm amber flash + ember sweep canvas -->
+    <div class="transition-flash" id="transitionFlash" aria-hidden="true"></div>
+    <canvas class="ember-canvas" id="emberCanvas" aria-hidden="true"></canvas>
+
+    <!-- UNIFIED BOTTOM HORIZONTAL NAVIGATION BAR (all 8 screens Left -> Right) -->
+    <nav class="deck-bar" aria-label="Навигация по экранам слева направо">
+      <button class="deck-arrow" type="button" id="deckPrev" aria-label="Предыдущий экран" disabled>←</button>
+      <div class="deck-tabs" id="deckTabs" role="tablist" aria-label="Экраны сайта">
+        <button class="deck-tab is-active" type="button" role="tab" aria-selected="true" data-slide-btn="0">Мистерия</button>
+        <button class="deck-tab" type="button" role="tab" aria-selected="false" data-slide-btn="1">Ладан</button>
+        <button class="deck-tab" type="button" role="tab" aria-selected="false" data-slide-btn="2">Пластика</button>
+        <button class="deck-tab" type="button" role="tab" aria-selected="false" data-slide-btn="3">Пиро-финал</button>
+        <button class="deck-tab" type="button" role="tab" aria-selected="false" data-slide-btn="4">Кадры</button>
+        <button class="deck-tab" type="button" role="tab" aria-selected="false" data-slide-btn="5">Форматы</button>
+        <button class="deck-tab" type="button" role="tab" aria-selected="false" data-slide-btn="6">Инсталляция</button>
+        <button class="deck-tab" type="button" role="tab" aria-selected="false" data-slide-btn="7">Документы</button>
+      </div>
+      <button class="deck-next" type="button" id="deckNext">Далее →</button>
+    </nav>
 
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/img/logo-full-gold.webp" alt="Hypnos Show" loading="lazy" width="240" height="162">
-        <p>Москва · Барвиха · Выездные резиденции по России и за рубеж</p>
-      </div>
-      <div class="footer-contacts">
-        <a href="https://t.me/taratiana" target="_blank" rel="noopener">Telegram @taratiana</a>
-        <a href="tel:+79164402262">+7 916 440-22-62</a>
-        <a href="mailto:tara.hypnos@gmail.com">tara.hypnos@gmail.com</a>
-        <span>hypnos.show</span>
-      </div>
-    </div>
-  </footer>
 
   <!-- BOOKING DIALOG -->
   <dialog class="modal-dialog" id="bookingDialog" aria-labelledby="bookingTitle">

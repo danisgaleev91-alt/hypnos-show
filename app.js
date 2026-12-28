@@ -1,18 +1,17 @@
 (() => {
   const params = new URLSearchParams(window.location.search);
   const screenshotMode = params.get('screenshot') === '1';
-  const forcedStep = params.has('step')
-    ? Math.max(0, Math.min(3, parseInt(params.get('step'), 10) || 0))
-    : null;
+  const rawStep = params.has('slide') ? params.get('slide') : params.get('step');
+  const forcedSlide = rawStep !== null ? Math.max(0, Math.min(7, parseInt(rawStep, 10) || 0)) : null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (screenshotMode) {
     document.body.classList.add('screenshot-mode');
   }
 
-  // Deferred Step 1–3 image hydration so Step 0 renders fast first
+  // Deferred Slides 1–7 image hydration so Slide 0 loads ultra-fast first
   let deferredHydrated = false;
-  const hydrateDeferredScenes = () => {
+  const hydrateDeferredAssets = () => {
     if (deferredHydrated) return;
     deferredHydrated = true;
     document.querySelectorAll('img[data-defer-src]').forEach((img) => {
@@ -33,7 +32,7 @@
 
   const hidePreloaderInstant = () => {
     if (preloader) preloader.hidden = true;
-    hydrateDeferredScenes();
+    hydrateDeferredAssets();
   };
 
   if (screenshotMode || reducedMotion || !preloader) {
@@ -70,7 +69,6 @@
     });
     updateTargetPct();
 
-    // Orbiting spark canvas inside preloader ring
     const pCtx = preloaderCanvas ? preloaderCanvas.getContext('2d') : null;
     const sparks = [];
     let angle = -Math.PI / 2;
@@ -85,7 +83,7 @@
       document.documentElement.style.setProperty('--load-pct', '100%');
       if (preloaderArc) preloaderArc.style.strokeDashoffset = '0';
       preloader.classList.add('is-done');
-      hydrateDeferredScenes();
+      hydrateDeferredAssets();
       setTimeout(() => {
         if (preloaderRaf) cancelAnimationFrame(preloaderRaf);
         preloader.hidden = true;
@@ -110,7 +108,6 @@
         const hx = cx + Math.cos(angle) * orbitR;
         const hy = cy + Math.sin(angle) * orbitR;
 
-        // Shed 2 glowing amber embers from the orbiting flame head
         for (let k = 0; k < 2; k++) {
           if (sparks.length < 34) {
             sparks.push({
@@ -143,7 +140,6 @@
           pCtx.fill();
         }
 
-        // Orbiting bright spark head halo
         const grad = pCtx.createRadialGradient(hx, hy, 0, hx, hy, 14);
         grad.addColorStop(0, 'rgba(255, 244, 204, 0.98)');
         grad.addColorStop(0.35, 'rgba(235, 166, 72, 0.72)');
@@ -166,53 +162,86 @@
   }
 
   // ============================================================
-  // DISCRETE 4-STEP CINEMA CONTROLLER
+  // UNIFIED 8-SLIDE HORIZONTAL MORPHING CINEMA CONTROLLER
   // ============================================================
   const header = document.getElementById('siteHeader');
-  const theater = document.getElementById('ceremony');
-  const scenes = Array.from(document.querySelectorAll('.step-scene'));
-  const stepTabs = Array.from(document.querySelectorAll('[data-step-btn]'));
-  const btnPrev = document.getElementById('stepPrev');
-  const btnNext = document.getElementById('stepNext');
+  const stage = document.getElementById('deckStage');
+  const slides = Array.from(document.querySelectorAll('.deck-slide'));
+  const deckTabs = Array.from(document.querySelectorAll('[data-slide-btn]'));
+  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
+  const drawerButtons = Array.from(document.querySelectorAll('#mobileDrawer [data-goto-slide]'));
+  const btnPrev = document.getElementById('deckPrev');
+  const btnNext = document.getElementById('deckNext');
   const flashEl = document.getElementById('transitionFlash');
+  const bookingDialog = document.getElementById('bookingDialog');
 
-  const MAX_STEP = scenes.length - 1;
-  const STEP_DURATION_MS = 820;
-  const WHEEL_LOCK_MS = 880;
-  const WHEEL_IDLE_MS = 140;
+  const MAX_SLIDE = slides.length - 1;
+  const SLIDE_DUR_MS = 760;
+  const WHEEL_LOCK_MS = 760;
+  const WHEEL_REVERSE_MS = 260;
+  const WHEEL_IDLE_MS = 130;
 
-  let currentStep = 0;
-  let stepLocked = false;
-  let lockTimer = null;
+  let currentSlide = 0;
+  let lastTransitionAt = 0;
+  let lastWheelDir = 0;
+  let wheelLocked = false;
+  let wheelLockTimer = null;
   let wheelIdleTimer = null;
   let wheelSettled = true;
-  let exitTimers = [];
+  let cleanupTimers = [];
   let flashAnim = null;
 
-  let emitEmberBurst = () => {};
+  let emitEmberSweep = () => {};
+
+  const clearSlideClasses = (el) => {
+    el.classList.remove('is-active', 'is-exiting-next', 'is-exiting-prev', 'is-entering-next', 'is-entering-prev');
+  };
 
   const syncControls = (idx) => {
-    stepTabs.forEach((tab, i) => {
+    // Bottom 8-tab bar
+    deckTabs.forEach((tab, i) => {
       const active = i === idx;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
+      if (active && typeof tab.scrollIntoView === 'function') {
+        tab.scrollIntoView({ behavior: screenshotMode ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      }
     });
+
+    // Top duplicated navigation highlight
+    navLinks.forEach((btn) => {
+      const grp = btn.dataset.navGroup;
+      const active = grp === 'ceremony' ? idx <= 3 : Number(grp) === idx;
+      btn.classList.toggle('is-active', active);
+    });
+
+    // Mobile drawer highlight
+    drawerButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.gotoSlide) === idx);
+    });
+
+    // Header solidness on content panels
+    header?.classList.toggle('is-panel', idx === 4 || idx === 5 || idx === 7);
+
+    // Bottom arrows & right CTA
     if (btnPrev) btnPrev.disabled = idx === 0;
-    if (btnNext) btnNext.textContent = idx === MAX_STEP ? 'К расчёту ↓' : 'Далее →';
+    if (btnNext) btnNext.textContent = idx === MAX_SLIDE ? 'Забронировать →' : 'Далее →';
   };
 
-  const setInstantStep = (idx) => {
-    exitTimers.forEach(clearTimeout);
-    exitTimers = [];
-    currentStep = Math.max(0, Math.min(MAX_STEP, idx));
-    if (currentStep > 0) hydrateDeferredScenes();
-    scenes.forEach((scene, i) => {
-      const active = i === currentStep;
-      scene.classList.remove('is-exiting');
-      scene.classList.toggle('is-active', active);
-      scene.setAttribute('aria-hidden', String(!active));
+  const setInstantSlide = (idx) => {
+    cleanupTimers.forEach(clearTimeout);
+    cleanupTimers = [];
+    currentSlide = Math.max(0, Math.min(MAX_SLIDE, idx));
+    if (currentSlide > 0) hydrateDeferredAssets();
+    slides.forEach((slide, i) => {
+      clearSlideClasses(slide);
+      const active = i === currentSlide;
+      if (active) slide.classList.add('is-active');
+      slide.setAttribute('aria-hidden', String(!active));
+      const scroller = slide.querySelector('.slide-scroll');
+      if (scroller && active) scroller.scrollTop = 0;
     });
-    syncControls(currentStep);
+    syncControls(currentSlide);
   };
 
   const playTransitionFlash = () => {
@@ -221,83 +250,116 @@
     flashAnim = flashEl.animate(
       [
         { opacity: 0 },
-        { opacity: 0.42, offset: 0.28 },
+        { opacity: 0.36, offset: 0.3 },
         { opacity: 0 },
       ],
-      { duration: STEP_DURATION_MS, easing: 'ease-out', fill: 'none' }
+      { duration: SLIDE_DUR_MS, easing: 'ease-out', fill: 'none' }
     );
   };
 
-  const goToStep = (nextIdx, fromWheel = false) => {
-    const target = Math.max(0, Math.min(MAX_STEP, nextIdx));
-    if (target === currentStep) return;
-    if (fromWheel && (stepLocked || !wheelSettled)) return;
-    if (!fromWheel && stepLocked) return;
+  const goToSlide = (nextIdx, fromWheel = false) => {
+    const target = Math.max(0, Math.min(MAX_SLIDE, nextIdx));
+    if (target === currentSlide) return;
 
-    hydrateDeferredScenes();
-
-    const outgoing = scenes[currentStep];
-    const incoming = scenes[target];
-
-    stepLocked = true;
-    clearTimeout(lockTimer);
-    lockTimer = setTimeout(() => {
-      stepLocked = false;
-    }, WHEEL_LOCK_MS);
+    const dir = target > currentSlide ? 1 : -1;
+    const now = performance.now();
 
     if (fromWheel) {
+      const reversed = lastWheelDir !== 0 && dir !== lastWheelDir;
+      const elapsed = now - lastTransitionAt;
+      if (reversed) {
+        if (elapsed < WHEEL_REVERSE_MS) return;
+      } else {
+        if (wheelLocked || !wheelSettled) return;
+      }
+      lastWheelDir = dir;
+      wheelLocked = true;
       wheelSettled = false;
+      clearTimeout(wheelLockTimer);
+      wheelLockTimer = setTimeout(() => {
+        wheelLocked = false;
+      }, WHEEL_LOCK_MS);
     }
 
-    outgoing.classList.remove('is-active');
-    outgoing.classList.add('is-exiting');
+    lastTransitionAt = now;
+    hydrateDeferredAssets();
+
+    // Cancel stale timers and clean any non-participating slides so reversal NEVER sticks!
+    cleanupTimers.forEach(clearTimeout);
+    cleanupTimers = [];
+
+    const outgoing = slides[currentSlide];
+    const incoming = slides[target];
+
+    slides.forEach((s) => {
+      if (s !== outgoing && s !== incoming) {
+        clearSlideClasses(s);
+        s.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Reset incoming scroll to top before morphing in
+    const inScroller = incoming.querySelector('.slide-scroll');
+    if (inScroller) inScroller.scrollTop = 0;
+
+    // Position incoming off-axis (no transition), force reflow, then animate cleanly to center
+    clearSlideClasses(incoming);
+    incoming.classList.add(dir > 0 ? 'is-entering-next' : 'is-entering-prev');
+    incoming.setAttribute('aria-hidden', 'false');
+    void incoming.offsetWidth;
+
+    clearSlideClasses(outgoing);
+    outgoing.classList.add(dir > 0 ? 'is-exiting-next' : 'is-exiting-prev');
     outgoing.setAttribute('aria-hidden', 'true');
 
-    incoming.classList.remove('is-exiting');
+    incoming.classList.remove('is-entering-next', 'is-entering-prev');
     incoming.classList.add('is-active');
-    incoming.setAttribute('aria-hidden', 'false');
 
     const cleanupTimer = setTimeout(() => {
-      outgoing.classList.remove('is-exiting');
-    }, STEP_DURATION_MS + 40);
-    exitTimers.push(cleanupTimer);
+      outgoing.classList.remove('is-exiting-next', 'is-exiting-prev');
+    }, SLIDE_DUR_MS + 60);
+    cleanupTimers.push(cleanupTimer);
 
-    currentStep = target;
-    syncControls(currentStep);
+    currentSlide = target;
+    syncControls(currentSlide);
     playTransitionFlash();
-    emitEmberBurst();
+    emitEmberSweep(dir);
   };
 
-  const updateHeader = () => {
-    header?.classList.toggle('scrolled', window.scrollY > 40);
-  };
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
-
-  if (forcedStep !== null || screenshotMode) {
-    hydrateDeferredScenes();
-    setInstantStep(forcedStep ?? 0);
+  // Initialize starting slide
+  if (forcedSlide !== null || screenshotMode) {
+    hydrateDeferredAssets();
+    setInstantSlide(forcedSlide ?? 0);
     document.body.id = 'screenshot-ready';
   } else {
-    setInstantStep(0);
+    setInstantSlide(0);
   }
 
-  stepTabs.forEach((tab) => {
+  // Click bindings (NEVER blocked by wheel lock!)
+  deckTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const idx = parseInt(tab.dataset.stepBtn || '0', 10);
-      goToStep(idx, false);
+      goToSlide(parseInt(tab.dataset.slideBtn || '0', 10), false);
     });
   });
 
-  btnPrev?.addEventListener('click', () => goToStep(currentStep - 1, false));
+  document.querySelectorAll('[data-goto-slide]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.gotoSlide || '0', 10);
+      goToSlide(idx, false);
+    });
+  });
+
+  btnPrev?.addEventListener('click', () => goToSlide(currentSlide - 1, false));
   btnNext?.addEventListener('click', () => {
-    if (currentStep < MAX_STEP) {
-      goToStep(currentStep + 1, false);
+    if (currentSlide < MAX_SLIDE) {
+      goToSlide(currentSlide + 1, false);
     } else {
-      document.getElementById('formats')?.scrollIntoView({ behavior: 'smooth' });
+      updateBriefText();
+      bookingDialog?.showModal();
     }
   });
 
+  // Bidirectional Wheel + Trackpad (supports BOTH deltaY & horizontal deltaX!)
   if (!reducedMotion && !screenshotMode) {
     window.addEventListener(
       'wheel',
@@ -312,79 +374,98 @@
           return;
         }
         if (document.querySelector('dialog[open]')) return;
-        const dy = e.deltaY;
-        const y = window.scrollY;
 
-        if (dy > 16 && y <= 8 && currentStep < MAX_STEP) {
-          e.preventDefault();
-          goToStep(currentStep + 1, true);
-        } else if (dy < -16 && y <= 2 && currentStep > 0) {
-          e.preventDefault();
-          goToStep(currentStep - 1, true);
+        const absX = Math.abs(e.deltaX);
+        const absY = Math.abs(e.deltaY);
+        const useHoriz = absX > absY;
+        const delta = useHoriz ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 12) return;
+
+        // Allow internal scroll inside Slides 4, 5, 7 ONLY when vertically scrolling & not at edge
+        const scroller = slides[currentSlide].querySelector('.slide-scroll');
+        if (scroller && !useHoriz && scroller.scrollHeight > scroller.clientHeight + 4) {
+          const atTop = scroller.scrollTop <= 3;
+          const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
+          if ((delta > 0 && !atBottom) || (delta < 0 && !atTop)) {
+            return;
+          }
         }
+
+        e.preventDefault();
+        goToSlide(currentSlide + (delta > 0 ? 1 : -1), true);
       },
       { passive: false }
     );
 
+    // Touch swipe (Left/Right primary, Up/Down fallback at scroll edges)
+    let touchStartX = null;
     let touchStartY = null;
-    theater?.addEventListener(
+    stage?.addEventListener(
       'touchstart',
       (e) => {
-        if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
       },
       { passive: true }
     );
-
-    theater?.addEventListener(
+    stage?.addEventListener(
       'touchend',
       (e) => {
-        if (touchStartY === null || !e.changedTouches.length) return;
-        const delta = touchStartY - e.changedTouches[0].clientY;
+        if (touchStartX === null || touchStartY === null || !e.changedTouches.length) return;
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        const dy = touchStartY - e.changedTouches[0].clientY;
+        touchStartX = null;
         touchStartY = null;
-        if (Math.abs(delta) < 44) return;
-        if (window.scrollY > 8) return;
-        if (delta > 0 && currentStep < MAX_STEP) {
-          goToStep(currentStep + 1, false);
-        } else if (delta < 0 && currentStep > 0) {
-          goToStep(currentStep - 1, false);
+
+        if (document.querySelector('dialog[open]')) return;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+          goToSlide(currentSlide + (dx > 0 ? 1 : -1), false);
+          return;
+        }
+        const scroller = slides[currentSlide].querySelector('.slide-scroll');
+        if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) {
+          const atTop = scroller.scrollTop <= 3;
+          const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
+          if ((dy > 0 && !atBottom) || (dy < 0 && !atTop)) return;
+        }
+        if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+          goToSlide(currentSlide + (dy > 0 ? 1 : -1), false);
         }
       },
       { passive: true }
     );
 
+    // Keyboard navigation
     window.addEventListener('keydown', (e) => {
-      if (window.scrollY > 20) return;
       if (document.querySelector('dialog[open]')) return;
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
-      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
-        if (currentStep < MAX_STEP) {
-          e.preventDefault();
-          goToStep(currentStep + 1, false);
-        }
-      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-        if (currentStep > 0) {
-          e.preventDefault();
-          goToStep(currentStep - 1, false);
-        }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1, false);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1, false);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0, false);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(MAX_SLIDE, false);
       }
     });
   }
 
-  document.querySelectorAll('a[href="#gallery"], a[href="#formats"], a[href="#safety"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (currentStep !== MAX_STEP) setInstantStep(MAX_STEP);
-    });
-  });
-
-  // Ambient & transition-burst ember canvas (zero pointermove!)
+  // Ambient & directional ember sweep canvas (zero pointermove!)
   const emberCanvas = document.getElementById('emberCanvas');
   if (emberCanvas && !reducedMotion && !screenshotMode) {
     const ctx = emberCanvas.getContext('2d');
     let w = 0;
     let h = 0;
-    const AMBIENT_COUNT = 54;
+    const AMBIENT_COUNT = 46;
     const pts = [];
     const burstPts = [];
 
@@ -400,10 +481,10 @@
     const spawnAmbient = (randY = false) => ({
       x: Math.random() * w,
       y: randY ? Math.random() * h : h + 16,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: -(0.35 + Math.random() * 0.95),
-      r: 0.9 + Math.random() * 2.1,
-      a: 0.25 + Math.random() * 0.45,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -(0.3 + Math.random() * 0.85),
+      r: 0.85 + Math.random() * 1.9,
+      a: 0.22 + Math.random() * 0.4,
       color: Math.random() > 0.35 ? '230, 178, 96' : '232, 118, 52',
     });
 
@@ -411,20 +492,17 @@
     for (let i = 0; i < AMBIENT_COUNT; i++) pts.push(spawnAmbient(true));
     window.addEventListener('resize', resize);
 
-    emitEmberBurst = () => {
-      const cx = w * 0.58;
-      const cy = h * 0.5;
-      for (let i = 0; i < 42; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 1.6 + Math.random() * 5.2;
+    emitEmberSweep = (dir = 1) => {
+      const startX = dir > 0 ? w * 0.82 : w * 0.18;
+      for (let i = 0; i < 38; i++) {
         burstPts.push({
-          x: cx + (Math.random() - 0.5) * w * 0.22,
-          y: cy + (Math.random() - 0.5) * h * 0.18,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.2,
-          r: 1.2 + Math.random() * 2.8,
+          x: startX + (Math.random() - 0.5) * w * 0.24,
+          y: Math.random() * h,
+          vx: -dir * (3.2 + Math.random() * 6.5),
+          vy: (Math.random() - 0.5) * 1.8 - 0.6,
+          r: 1.1 + Math.random() * 2.5,
           life: 1.0,
-          decay: 0.016 + Math.random() * 0.018,
+          decay: 0.018 + Math.random() * 0.02,
           color: Math.random() > 0.3 ? '246, 194, 102' : '240, 122, 48',
         });
       }
@@ -452,7 +530,7 @@
         const b = burstPts[i];
         b.x += b.vx;
         b.y += b.vy;
-        b.vx *= 0.982;
+        b.vx *= 0.975;
         b.vy *= 0.982;
         b.life -= b.decay;
         if (b.life <= 0) {
@@ -460,7 +538,7 @@
           continue;
         }
         ctx.beginPath();
-        ctx.fillStyle = `rgba(${b.color}, ${(b.life * 0.9).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${b.color}, ${(b.life * 0.88).toFixed(3)})`;
         ctx.arc(b.x, b.y, b.r * (0.55 + b.life * 0.45), 0, Math.PI * 2);
         ctx.fill();
       }
@@ -475,25 +553,6 @@
     });
   }
 
-  // Reveal on scroll for lower sections
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reducedMotion && !screenshotMode) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14 }
-    );
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('in-view'));
-  }
-
   // Mobile menu
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -502,7 +561,7 @@
     mobileDrawer.hidden = isOpen;
     menuToggle.setAttribute('aria-expanded', String(!isOpen));
   });
-  mobileDrawer?.querySelectorAll('a, button').forEach((el) => {
+  mobileDrawer?.querySelectorAll('button').forEach((el) => {
     el.addEventListener('click', () => {
       mobileDrawer.hidden = true;
       menuToggle.setAttribute('aria-expanded', 'false');
@@ -511,9 +570,9 @@
 
   // Calculator
   const PRICES = {
-    chamber: { name: 'Chamber Ceremony', direct: 65000, agency: 75000, directNote: '1 артист + техник, прямая цена без посредников', agencyNote: 'Включает комиссию агентства 15% (11 250 ₽)', isFrom: false },
-    pyro: { name: 'Pyro Climax', direct: 140000, agency: 160000, directNote: 'Включает работу огнемётчика и пиротехника', agencyNote: 'Включает комиссию агентства 15% (24 000 ₽)', isFrom: false },
-    estate: { name: 'Fire Opera · Estate', direct: 240000, agency: 260000, directNote: 'Индивидуальная смета под резиденцию до 450 000+ ₽', agencyNote: 'Комиссия агентства от 39 000 ₽ (15%)', isFrom: true },
+    chamber: { name: 'Chamber Ceremony', direct: 65000, agency: 75000, directNote: '1 артист + техник, прямая цена без посредников', agencyNote: 'Комиссия агентства 15% (11 250 ₽) включена', isFrom: false },
+    pyro: { name: 'Pyro Climax', direct: 140000, agency: 160000, directNote: 'Включает работу огнемётчика и пиротехника', agencyNote: 'Комиссия агентства 15% (24 000 ₽) включена', isFrom: false },
+    estate: { name: 'Fire Opera · Estate', direct: 240000, agency: 260000, directNote: 'Смета под резиденцию до 450 000+ ₽', agencyNote: 'Комиссия агентства от 39 000 ₽ (15%)', isFrom: true },
   };
   const fmt = (n) => `${n.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} ₽`;
   const summaryTotal = document.getElementById('summaryTotal');
@@ -544,11 +603,10 @@
     const hasOpenEnded = baseInfo.isFrom || addons.some((a) => a.value === 'monolith');
     addons.forEach((a) => { total += Number(mode === 'direct' ? a.dataset.costDirect : a.dataset.costAgency); });
     summaryTotal.textContent = `${hasOpenEnded ? 'от ' : ''}${fmt(total)}`;
-    summaryDetail.textContent = `${baseInfo.name} · ${mode === 'direct' ? 'прямой заказ' : 'партнёрский прайс с 15%'}${addons.length ? ` · +${addons.length} мод.` : ''}`;
+    summaryDetail.textContent = `${baseInfo.name} · ${mode === 'direct' ? 'прямой заказ' : 'партнёрский прайс 15%'}${addons.length ? ` · +${addons.length} мод.` : ''}`;
     updateBriefText();
   };
 
-  const bookingDialog = document.getElementById('bookingDialog');
   const briefPreview = document.getElementById('briefPreview');
   const inputDate = document.getElementById('inputDate');
   const inputVenue = document.getElementById('inputVenue');
